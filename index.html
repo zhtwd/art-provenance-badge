@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Art Provenance Badge</title>
+  <meta name="description" content="Privacy policy for Art Provenance Badge, a local-first Chrome extension. No account. Images never leave your device.">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #12182b;
+      --text: #e8eaf2;
+      --muted: #a7b0c9;
+      --indigo: #4f46e5;
+      --line: #24304d;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 3rem 1.25rem 4rem;
+    }
+    .mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .shield {
+      width: 28px;
+      height: 32px;
+      display: block;
+    }
+    h1 { font-size: 1.85rem; line-height: 1.2; margin: 1.25rem 0 0.35rem; }
+    .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 2rem; }
+    h2 {
+      font-size: 1.05rem;
+      margin: 2rem 0 0.6rem;
+      color: #c7cdf0;
+    }
+    p, li { color: var(--text); }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.35rem 0; }
+    a { color: #a5b4fc; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 0.05em 0.35em;
+    }
+    .note {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--indigo);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="mark" href="#">
+      <svg class="shield" viewBox="0 0 28 32" aria-hidden="true">
+        <path d="M14 1.5 L26 6.2 v9.2 c0 7.4-5.2 13.2-12 14.8C7.2 28.6 2 22.8 2 15.4V6.2Z" fill="#4f46e5"/>
+        <path d="M8.2 16.1 l3.4 3.4 8.2-8.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Art Provenance Badge
+    </a>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective 25 Aug 2026 · Version 0.2.1</p>
+    <p class="note">Local-first Chrome extension (Manifest V3). No account. Feed images are not uploaded to our servers.</p>
+
+    <h2>What we process</h2>
+    <p>On supported pages (<strong>X</strong> / Twitter: <code>x.com</code>, <code>twitter.com</code>), a content script examines on-page images to overlay provenance badges. Classification runs <strong>on-device</strong>:</p>
+    <ul>
+      <li>Best-effort reads of image bytes (when CORS allows) for common generative-AI metadata / C2PA-like string hints</li>
+      <li>Visual stats (variance, entropy, edge / frequency energy) on a tiny downscaled canvas held in memory</li>
+      <li>Optional Community Forensics ViT-S/16 ONNX (MIT; INT8 default or optional FP32) run in an <strong>offscreen document</strong> via onnxruntime-web. Content scripts never load the weights. A downscaled lossless PNG or raw RGBA still (shortest edge ~440, no JPEG recompress) is sent to the service worker → offscreen page only; it never leaves the device.</li>
+    </ul>
+    <p>Settings, badge counts, and model-install status use Chrome’s <code>storage</code> API on your device / browser profile. Model weights, once you click <strong>Download 22 MB</strong>, are checksummed (SHA-256) and stored in the origin-private file system (OPFS).</p>
+
+    <h2>What stays on your device</h2>
+    <ul>
+      <li>Extension settings (enabled, site toggles, sensitivity, show/hide badges, use-on-device-model)</li>
+      <li>Session and lifetime label counts (AI / Human / Unsure)</li>
+      <li>In-memory image pixels used briefly for local heuristics and local inference</li>
+      <li>Downloaded ONNX weights (~22 MB INT8 and/or ~87 MB FP32) if you opt in</li>
+      <li>Share-card PNGs you choose to download or copy to the clipboard</li>
+    </ul>
+
+    <h2>Network</h2>
+    <p><strong>Images are never uploaded.</strong> There is no Art Provenance Badge backend for inference.</p>
+    <p>The <strong>only extra host</strong> beyond X/Twitter is Hugging Face, used <strong>once</strong>, after an explicit click, to fetch the checksummed model file (<code>huggingface.co</code> may redirect to <code>*.hf.co</code> CDN). If the SHA-256 does not match, the file is discarded.</p>
+    <p>onnxruntime-web is <strong>vendored</strong> in the extension. No CDN is used at runtime for the inference engine.</p>
+
+    <h2>What we do not do (v0.2.1)</h2>
+    <ul>
+      <li>No account, login, or identity system</li>
+      <li>No analytics / telemetry phone-home to Art Provenance Badge servers</li>
+      <li>No required backend or API keys</li>
+      <li>No sale of personal data</li>
+      <li>No remote code for the model runtime</li>
+    </ul>
+
+    <h2>Host permissions</h2>
+    <p>The extension requests access to:</p>
+    <ul>
+      <li><code>https://x.com/*</code></li>
+      <li><code>https://twitter.com/*</code></li>
+      <li><code>https://pbs.twimg.com/*</code></li>
+      <li><code>https://ton.twimg.com/*</code></li>
+      <li><code>https://huggingface.co/*</code> (first-run model weights only)</li>
+      <li><code>https://*.hf.co/*</code> (Hugging Face CDN that <code>resolve/</code> URLs redirect to)</li>
+    </ul>
+    <p>Page host permissions allow the content script to run on X feeds. CDN host permissions (<code>pbs.twimg.com</code>, <code>ton.twimg.com</code>) let the extension best-effort fetch image bytes for on-device metadata scans. Image bytes stay on device.</p>
+    <p>Hugging Face hosts are used solely to download the published MIT ONNX weights when you click Download. They are not used to send images.</p>
+
+    <h2>Other permissions</h2>
+    <ul>
+      <li><code>storage</code> — settings and counts locally</li>
+      <li><code>offscreen</code> — hidden extension page that loads onnxruntime-web and runs inference so the content script never holds the weights</li>
+      <li><code>unlimitedStorage</code> — room for optional OPFS weights (INT8 ~22 MB and/or FP32 ~87 MB) and vendored WASM without evicting them from the default quota</li>
+    </ul>
+
+    <h2>Clipboard</h2>
+    <p>If you click <strong>Share card</strong> and your browser supports <code>ClipboardItem</code>, a generated PNG may be written to your clipboard <strong>only on your explicit action</strong>. A PNG download is also provided.</p>
+
+    <h2>Third-party models and licenses</h2>
+    <ul>
+      <li>Community Forensics ViT-S/16 ONNX (INT8 / FP32) — MIT; Park &amp; Owens, CVPR 2025; paper <a href="https://arxiv.org/abs/2411.04125">2411.04125</a>; repo <code>buildborderless/CommunityForensics-DeepfakeDet-ViT</code></li>
+      <li>onnxruntime-web — MIT; Microsoft</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>The extension is not directed at children under 13. It does not knowingly collect personal information from children.</p>
+
+    <h2>Changes</h2>
+    <p>We may update this policy as the product evolves. Material changes that affect data practices will bump the version and date above. v0.2.1 remains local-first with no required image upload.</p>
+
+    <h2>Contact</h2>
+    <p>For privacy questions, use the publisher contact on the Chrome Web Store listing (when published) or the project repository issue tracker.</p>
+
+    <footer>Art Provenance Badge · local-first · images never leave your device</footer>
+  </main>
+</body>
+</html>
